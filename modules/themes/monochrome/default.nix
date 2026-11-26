@@ -72,15 +72,6 @@ let
     lib.mapAttrsToList (slot: hex: "${slot} = \"#${hex}\"") base16
   );
 
-  wallpaper =
-    pkgs.runCommand "monochrome-wallpaper.png"
-      {
-        nativeBuildInputs = [ pkgs.imagemagick ];
-      }
-      ''
-        magick -size 1x1 xc:'#${tokenHex."color.surface.sunken"}' "$out"
-      '';
-
   btopTheme = pkgs.writeText "monochrome-btop.theme" ''
     theme[main_bg]="#${palette.background}"
     theme[main_fg]="#${tokenHex."color.text.primary"}"
@@ -141,7 +132,9 @@ in
 
     designSystemColors = true;
 
-    inherit wallpaper palette;
+    wallpaper = ../darkthrone/wallpaper.jpg;
+
+    inherit palette;
 
     focusedBorder = tokenHex."color.border.focused";
 
