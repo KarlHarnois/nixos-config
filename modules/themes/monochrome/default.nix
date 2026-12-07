@@ -132,7 +132,7 @@ in
 
     designSystemColors = true;
 
-    wallpaper = ../wallpapers/matte-black-gradient.jpg;
+    wallpaper = ../wallpapers/dark-foliage-faded.jpg;
 
     inherit palette;
 
