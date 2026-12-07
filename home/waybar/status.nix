@@ -51,6 +51,14 @@ in
         margin-right: ${spaceItem};
       }
 
+      #pulseaudio {
+        margin-right: 0;
+      }
+
+      #battery {
+        margin-left: ${spaceItem};
+      }
+
       box#status {
         margin-right: 0;
       }
