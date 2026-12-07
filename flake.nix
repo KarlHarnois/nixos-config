@@ -44,6 +44,12 @@
       url = "github:KarlHarnois/design-system";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    knave-mail = {
+      url = "github:KarlHarnois/knave-mail";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.design-system.follows = "design-system";
+    };
   };
 
   outputs =
@@ -59,6 +65,7 @@
       opencode-session-label,
       ringleader,
       design-system,
+      knave-mail,
       ...
     }:
     let
@@ -85,6 +92,7 @@
           extraSpecialArgs = {
             inherit opencode-session-label unstablePackages;
             ringleader = ringleader.packages.${system}.default;
+            knave-mail = knave-mail.packages.${system}.default;
           };
           sharedModules = [
             nixvim.homeModules.nixvim
