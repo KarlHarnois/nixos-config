@@ -1,6 +1,5 @@
 let
-  spaceMarker = "4px";
-  spaceGroup = "14px";
+  spaceItem = "21px";
 in
 {
   programs.waybar = {
@@ -14,17 +13,11 @@ in
 
     style = ''
       box#indicators label {
-        padding: 0 ${spaceMarker};
-        background: @color_focus;
-        color: @color_text_inverse;
-      }
-
-      box#indicators > * {
-        margin-right: ${spaceMarker};
-      }
-
-      box#indicators > :last-child {
-        margin-right: ${spaceGroup};
+        padding: 0;
+        margin-right: ${spaceItem};
+        background: @component_bar_style_borderless_marker;
+        color: @component_bar_style_borderless_marker_text;
+        box-shadow: inset 0 -1px @component_bar_style_borderless_marker_text;
       }
     '';
   };
