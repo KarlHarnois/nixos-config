@@ -1,5 +1,8 @@
 {
-  imports = [ ./disk.nix ];
+  imports = [
+    ./disk.nix
+    ./monitors.nix
+  ];
 
   networking = {
     hostName = "m700";
