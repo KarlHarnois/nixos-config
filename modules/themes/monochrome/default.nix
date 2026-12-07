@@ -132,7 +132,7 @@ in
 
     designSystemColors = true;
 
-    wallpaper = ../darkthrone/wallpaper.jpg;
+    wallpaper = ../wallpapers/matte-black-gradient.jpg;
 
     inherit palette;
 

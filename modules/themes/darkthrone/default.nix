@@ -33,7 +33,7 @@ in
 
     animations = false;
 
-    wallpaper = ./wallpaper.jpg;
+    wallpaper = ../wallpapers/matte-black-gradient.jpg;
 
     inherit palette;
 
