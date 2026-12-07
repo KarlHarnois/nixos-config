@@ -36,7 +36,7 @@
     ./power-menu
     ./qutebrowser
     ./readline.nix
-    ./ringleader.nix
+    ./ringleader
     ./screen-recording.nix
     ./screenshot.nix
     ./share-picker.nix

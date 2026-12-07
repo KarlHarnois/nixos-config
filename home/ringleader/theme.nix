@@ -1,20 +1,8 @@
-{
-  osConfig,
-  pkgs,
-  ringleader,
-  ...
-}:
+{ osConfig, pkgs, ... }:
 
 let
   inherit (osConfig.theme) palette;
   colors = osConfig.theme.apps.ringleader;
-
-  ringleaderInSlice = pkgs.writeShellApplication {
-    name = "ringleader";
-    text = ''
-      exec systemd-run --user --scope --quiet --slice=ringleader.slice ${ringleader}/bin/ringleader "$@"
-    '';
-  };
 
   toml = pkgs.formats.toml { };
 
@@ -73,8 +61,6 @@ let
   };
 in
 {
-  home.packages = [ ringleaderInSlice ];
-
   xdg.configFile."ringleader/theme.toml" = {
     force = true;
     source = toml.generate "ringleader-theme.toml" theme;
