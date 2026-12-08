@@ -11,6 +11,7 @@
     pkgs.jq
     kogworks
     pkgs.playerctl
+    pkgs.python3
     pkgs.unzip
   ];
 
