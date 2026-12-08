@@ -46,6 +46,8 @@ let
 
   launchOrFocusTui = app: launchOrFocusTuiCommand app app;
 
+  launchTui = command: ''hl.dsp.exec_cmd("${terminal} -e ${command}")'';
+
   webappClass =
     url:
     let
@@ -142,10 +144,10 @@ in
       (bind "SHIFT + S" ''hl.dsp.layout("swapsplit")'')
       (bind "SHIFT + W" ''hl.dsp.workspace.move({ monitor = "+1" })'')
       (bind "SHIFT + M" (launchOrFocusTui "cliamp"))
-      (bind "SHIFT + F" ''hl.dsp.exec_cmd("${terminal} -e yazi")'')
+      (bind "SHIFT + F" (launchTui "yazi"))
       (bind "I" (launchOrFocusTui "impala"))
       (bind "U" (launchOrFocusTui "bluetui"))
-      (bind "R" (launchOrFocusTui "ringleader"))
+      (bind "R" (launchTui "ringleader"))
       (bind "T" toggleFloatingCentered)
       (bind "SHIFT + T" (launchOrFocusTui "btop"))
       (bind "SHIFT + A" (launchOrFocusTui "wiremix"))
