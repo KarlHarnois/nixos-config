@@ -50,6 +50,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.design-system.follows = "design-system";
     };
+
+    kogworks = {
+      url = "github:KarlHarnois/kogworks";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -66,6 +71,7 @@
       ringleader,
       design-system,
       knave-mail,
+      kogworks,
       ...
     }:
     let
@@ -93,6 +99,7 @@
             inherit opencode-session-label unstablePackages;
             ringleader = ringleader.packages.${system}.default;
             knave-mail = knave-mail.packages.${system}.default;
+            kogworks = kogworks.packages.${system}.default;
           };
           sharedModules = [
             nixvim.homeModules.nixvim

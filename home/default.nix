@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, kogworks, ... }:
 
 {
   home.packages = [
@@ -8,6 +8,7 @@
     pkgs.gimp
     pkgs.impala
     pkgs.jq
+    kogworks
     pkgs.playerctl
     pkgs.unzip
   ];
