@@ -37,6 +37,10 @@ function Monochrome.setup(base16)
 	vim.cmd.colorscheme(NAME)
 end
 
+function Monochrome.palette()
+	return palette
+end
+
 function Monochrome.load()
 	assert(palette, "monochrome: call setup with the base16 colors before loading the colorscheme")
 	reset_highlighting()
