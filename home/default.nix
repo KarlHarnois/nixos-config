@@ -1,4 +1,9 @@
-{ pkgs, kogworks, ... }:
+{
+  pkgs,
+  knave,
+  kogworks,
+  ...
+}:
 
 {
   home.packages = [
@@ -9,6 +14,7 @@
     pkgs.gimp
     pkgs.impala
     pkgs.jq
+    knave
     kogworks
     pkgs.playerctl
     pkgs.python3

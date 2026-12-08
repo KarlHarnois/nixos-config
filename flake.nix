@@ -55,6 +55,11 @@
       url = "github:KarlHarnois/kogworks";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    knave = {
+      url = "github:knave-lang/knave/v0.22.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -72,6 +77,7 @@
       design-system,
       knave-mail,
       kogworks,
+      knave,
       ...
     }:
     let
@@ -100,6 +106,7 @@
             ringleader = ringleader.packages.${system}.default;
             knave-mail = knave-mail.packages.${system}.default;
             kogworks = kogworks.packages.${system}.default;
+            knave = knave.packages.${system}.default;
           };
           sharedModules = [
             nixvim.homeModules.nixvim
