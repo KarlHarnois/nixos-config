@@ -9,6 +9,7 @@
     pkgs.impala
     pkgs.jq
     pkgs.playerctl
+    pkgs.unzip
   ];
 
   imports = [
