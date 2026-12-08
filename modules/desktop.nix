@@ -34,20 +34,27 @@
 
   security.pam.services.hyprlock = { };
 
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
+  services = {
+    gnome = {
+      gnome-keyring.enable = true;
+      gcr-ssh-agent.enable = false;
+    };
 
-  services.greetd = {
-    enable = true;
-    settings = {
-      initial_session = {
-        command = "start-hyprland";
-        user = username;
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
+    };
+
+    greetd = {
+      enable = true;
+      settings = {
+        initial_session = {
+          command = "start-hyprland";
+          user = username;
+        };
+        default_session.command = "${pkgs.tuigreet}/bin/tuigreet --cmd start-hyprland";
       };
-      default_session.command = "${pkgs.tuigreet}/bin/tuigreet --cmd start-hyprland";
     };
   };
 }

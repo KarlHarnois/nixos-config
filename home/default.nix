@@ -35,6 +35,7 @@
     ./fonts.nix
     ./fsel.nix
     ./git.nix
+    ./gnome-keyring.nix
     ./hyprland
     ./knave-mail.nix
     ./lazydocker.nix
