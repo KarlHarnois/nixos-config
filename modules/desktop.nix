@@ -25,6 +25,11 @@
     };
   };
 
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "com.mitchellh.ghostty.desktop" ];
+  };
+
   security.rtkit.enable = true;
 
   security.pam.services.hyprlock = { };
