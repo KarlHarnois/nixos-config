@@ -1,7 +1,6 @@
 {
   imports = [
     ./disk.nix
-    ./monitors.nix
   ];
 
   networking = {
@@ -17,6 +16,8 @@
   ];
 
   nix.settings.max-jobs = 1;
+
+  monitors.asusPa32qcv.resolution = "4k";
 
   programs.ringleader = {
     memoryHigh = "4G";
