@@ -31,7 +31,7 @@ let
     bitdepth = 10;
   };
 
-  splitAsusHalvesSideBySide = 1.5;
+  splitAsusHalvesSideBySide = 0.7;
 in
 {
   wayland.windowManager.hyprland.settings = {
