@@ -57,6 +57,12 @@ let
     }
   '';
 
+  firstTabInsetMatchingTopGap = ''
+    #TabsToolbar {
+      padding-inline-start: calc(var(--tab-margin-block) - var(--tab-margin-overflow-clip)) !important;
+    }
+  '';
+
   emptyStartAndNewTabPage = {
     "browser.startup.homepage" = "about:blank";
     "browser.newtabpage.enabled" = false;
@@ -74,7 +80,7 @@ let
 
   profileDefaults = {
     settings = emptyStartAndNewTabPage // darkThemeSettings // neverShowBookmarksBar;
-    userChrome = themedChrome;
+    userChrome = themedChrome + firstTabInsetMatchingTopGap;
   };
 in
 {
