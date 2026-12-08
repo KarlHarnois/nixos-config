@@ -2,6 +2,7 @@
 
 {
   home.packages = [
+    pkgs.awscli2
     pkgs.bluetui
     pkgs.brightnessctl
     pkgs.cliamp
