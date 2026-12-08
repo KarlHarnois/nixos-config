@@ -1,3 +1,8 @@
+{ lib, osConfig, ... }:
+
+let
+  diffColors = osConfig.theme.apps.git;
+in
 {
   programs = {
     git = {
@@ -29,6 +34,11 @@
         };
 
         rebase.autosquash = true;
+
+        color.diff = lib.mkIf (diffColors != null) {
+          new = diffColors.added.hex;
+          old = diffColors.removed.hex;
+        };
       };
     };
 

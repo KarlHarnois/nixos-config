@@ -32,8 +32,8 @@ local function set_groups(groups)
 	end
 end
 
-function Monochrome.setup(base16)
-	palette = Palette.from(base16)
+function Monochrome.setup(colors)
+	palette = Palette.from(colors)
 	vim.cmd.colorscheme(NAME)
 end
 
@@ -42,7 +42,7 @@ function Monochrome.palette()
 end
 
 function Monochrome.load()
-	assert(palette, "monochrome: call setup with the base16 colors before loading the colorscheme")
+	assert(palette, "monochrome: call setup with the ui and code colors before loading the colorscheme")
 	reset_highlighting()
 	vim.o.termguicolors = true
 	vim.g.colors_name = NAME

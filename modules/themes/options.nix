@@ -84,6 +84,19 @@ let
         };
       };
 
+      git = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.submodule {
+            options = {
+              added = mkColor;
+              removed = mkColor;
+            };
+          }
+        );
+        default = null;
+        description = "Colors of added and removed lines in git diffs. Null keeps the terminal's red and green.";
+      };
+
       qutebrowser = lib.mkOption {
         type = lib.types.submodule {
           options = {

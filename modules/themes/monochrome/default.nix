@@ -61,9 +61,20 @@ let
 
   ghosttyPalette = lib.imap0 (index: slot: "${toString index}=#${base16.${slot}}") ansiSlots;
 
-  base16LuaTable = lib.concatStringsSep ", " (
-    lib.mapAttrsToList (slot: hex: "${slot} = \"#${hex}\"") base16
-  );
+  githubDarkCode = {
+    text = "f0f6fc";
+    comment = "9198a1";
+    keyword = "ff7b72";
+    func = "d2a8ff";
+    constant = "79c0ff";
+    string = "a5d6ff";
+    variable = "ffa657";
+    tag = "7ee787";
+  };
+
+  luaColorTable =
+    colors:
+    "{ ${lib.concatStringsSep ", " (lib.mapAttrsToList (name: hex: "${name} = \"#${hex}\"") colors)} }";
 
   btopTheme = pkgs.writeText "monochrome-btop.theme" ''
     theme[main_bg]="#${palette.background}"
@@ -159,8 +170,13 @@ in
         plugin = ./neovim;
 
         setup = ''
-          require("monochrome").setup({ ${base16LuaTable} })
+          require("monochrome").setup({ ui = ${luaColorTable base16}, code = ${luaColorTable githubDarkCode} })
         '';
+      };
+
+      git = {
+        added = githubDarkCode.tag;
+        removed = githubDarkCode.keyword;
       };
     };
   };
