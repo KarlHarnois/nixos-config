@@ -73,7 +73,7 @@ in
       };
 
       neovim = {
-        plugin = blackMetalRepo;
+        plugin = pkgs.fetchFromGitHub blackMetalRepo;
 
         transparentBackground = true;
 

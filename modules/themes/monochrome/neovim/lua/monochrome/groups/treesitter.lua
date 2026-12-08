@@ -1,0 +1,37 @@
+return function(palette)
+	local code = palette.code
+
+	return {
+		["@variable"] = { fg = code.text },
+		["@variable.builtin"] = { fg = code.constant },
+		["@variable.member"] = { fg = code.constant },
+		["@variable.parameter"] = { fg = code.text },
+		["@variable.parameter.builtin"] = { fg = code.constant },
+		["@constant.builtin"] = { fg = code.constant },
+		["@constant.macro"] = { link = "Macro" },
+		["@module"] = { fg = code.keyword },
+		["@module.builtin"] = { fg = code.constant },
+		["@label"] = { link = "@tag" },
+		["@string.regexp"] = { fg = code.string },
+		["@string.escape"] = { fg = code.string, bold = true },
+		["@string.special.symbol"] = { link = "@constant" },
+		["@string.special.url"] = { fg = code.constant, italic = true, underline = true },
+		["@type"] = { fg = code.variable },
+		["@type.builtin"] = { fg = code.keyword },
+		["@type.qualifier"] = { fg = code.keyword },
+		["@attribute"] = { link = "Constant" },
+		["@property"] = { link = "@variable.member" },
+		["@function.builtin"] = { fg = code.constant },
+		["@constructor"] = { fg = code.variable },
+		["@keyword.function"] = { fg = code.keyword },
+		["@keyword.operator"] = { fg = code.keyword },
+		["@keyword.exception"] = { fg = code.keyword },
+		["@punctuation.bracket"] = { fg = code.text },
+		["@punctuation.delimiter"] = { fg = code.text },
+		["@punctuation.special"] = { fg = code.text },
+		["@tag"] = { fg = code.tag },
+		["@tag.builtin"] = { link = "@tag" },
+		["@tag.attribute"] = { link = "@variable.member" },
+		["@tag.delimiter"] = { fg = code.text },
+	}
+end

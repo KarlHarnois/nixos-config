@@ -116,8 +116,8 @@ let
         type = lib.types.submodule {
           options = {
             plugin = lib.mkOption {
-              type = repoType;
-              description = "Repository hosting the colorscheme plugin.";
+              type = lib.types.path;
+              description = "Source of the colorscheme plugin.";
             };
             setup = lib.mkOption {
               type = lib.types.lines;

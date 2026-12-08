@@ -25,9 +25,8 @@ let
   };
 
   colorschemePlugin = pkgs.vimUtils.buildVimPlugin {
-    pname = theme.apps.neovim.plugin.repo;
-    version = builtins.substring 0 7 theme.apps.neovim.plugin.rev;
-    src = pkgs.fetchFromGitHub theme.apps.neovim.plugin;
+    name = "colorscheme";
+    src = theme.apps.neovim.plugin;
   };
 in
 {

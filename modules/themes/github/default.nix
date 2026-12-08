@@ -95,7 +95,7 @@ in
       };
 
       neovim = {
-        plugin = githubThemeRepo;
+        plugin = pkgs.fetchFromGitHub githubThemeRepo;
 
         transparentBackground = true;
 

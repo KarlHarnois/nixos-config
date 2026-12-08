@@ -61,13 +61,6 @@ let
 
   ghosttyPalette = lib.imap0 (index: slot: "${toString index}=#${base16.${slot}}") ansiSlots;
 
-  base16NvimRepo = {
-    owner = "RRethy";
-    repo = "base16-nvim";
-    rev = "889f8cd25152e4a1d5dba7b15815a592d145d601";
-    hash = "sha256-BWCWgqj9ZqBY4YLq2UnqRCuZJJLLPvB+t+Ix4USBO+c=";
-  };
-
   base16LuaTable = lib.concatStringsSep ", " (
     lib.mapAttrsToList (slot: hex: "${slot} = \"#${hex}\"") base16
   );
@@ -163,10 +156,10 @@ in
       };
 
       neovim = {
-        plugin = base16NvimRepo;
+        plugin = ./neovim;
 
         setup = ''
-          require("base16-colorscheme").setup({ ${base16LuaTable} })
+          require("monochrome").setup({ ${base16LuaTable} })
         '';
       };
     };

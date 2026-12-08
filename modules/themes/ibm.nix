@@ -143,7 +143,7 @@ in
       };
 
       neovim = {
-        plugin = nibbleRepo;
+        plugin = pkgs.fetchFromGitHub nibbleRepo;
 
         setup = ''
           vim.cmd.colorscheme("nibble")
