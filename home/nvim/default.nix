@@ -34,6 +34,7 @@ in
     ./blink-cmp.nix
     ./checkmate.nix
     ./clojure.nix
+    ./knave.nix
     ./lsp.nix
     ./lualine.nix
     ./mini.nix
