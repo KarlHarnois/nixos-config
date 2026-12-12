@@ -11,7 +11,6 @@
       };
       efi.canTouchEfiVariables = true;
     };
-    kernelModules = [ "kvm-intel" ];
   };
 
   assertions = [

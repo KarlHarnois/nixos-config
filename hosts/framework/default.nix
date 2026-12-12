@@ -31,7 +31,10 @@
     earlySetup = true;
   };
 
-  boot.initrd.availableKernelModules = [ "thunderbolt" ];
+  boot = {
+    kernelModules = [ "kvm-intel" ];
+    initrd.availableKernelModules = [ "thunderbolt" ];
+  };
 
   services = {
     logind.settings.Login.HandlePowerKey = "ignore";

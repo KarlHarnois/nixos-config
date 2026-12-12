@@ -151,11 +151,19 @@
         ./hosts/m700
         "${nixos-hardware}/common/cpu/intel/skylake"
       ];
+
+      desktopSystem = mkBareMetal [
+        ./hosts/desktop
+        "${nixos-hardware}/common/cpu/amd/pstate.nix"
+        "${nixos-hardware}/common/gpu/amd"
+        "${nixos-hardware}/common/pc/ssd"
+      ];
     in
     {
       nixosConfigurations = {
         framework = frameworkSystem;
         m700 = m700System;
+        desktop = desktopSystem;
       };
 
       packages.${system} = {
@@ -172,6 +180,8 @@
         framework = frameworkSystem.config.system.build.toplevel;
 
         m700 = m700System.config.system.build.toplevel;
+
+        desktop = desktopSystem.config.system.build.toplevel;
 
         formatting = pkgs.runCommand "check-formatting" { } ''
           cp --recursive ${self} source

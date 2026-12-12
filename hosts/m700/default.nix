@@ -17,6 +17,8 @@
 
   nix.settings.max-jobs = 1;
 
+  boot.kernelModules = [ "kvm-intel" ];
+
   monitors.asusPa32qcv.resolution = "4k";
 
   programs.ringleader = {
