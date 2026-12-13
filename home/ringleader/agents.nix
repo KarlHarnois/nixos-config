@@ -4,7 +4,7 @@ let
   toml = pkgs.formats.toml { };
 
   claudeAgent = {
-    name = "claude";
+    name = "claude-personal";
     command = "claude";
     args = [
       "--name"
