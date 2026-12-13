@@ -35,6 +35,8 @@ in
 
         rebase.autosquash = true;
 
+        url."git@github.com:".pushInsteadOf = "https://github.com/";
+
         color.diff = lib.mkIf (diffColors != null) {
           new = diffColors.added.hex;
           old = diffColors.removed.hex;
@@ -42,7 +44,10 @@ in
       };
     };
 
-    gh.enable = true;
+    gh = {
+      enable = true;
+      settings.git_protocol = "ssh";
+    };
 
     lazygit.enable = true;
   };
