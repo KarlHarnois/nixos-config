@@ -3,6 +3,8 @@
   coreutils,
   freerdp,
   gnugrep,
+  hyprland,
+  jq,
   xdg-utils,
   passwordFile,
   storageDirectory,
@@ -23,6 +25,8 @@ writeShellApplication {
     coreutils
     freerdpDecodingThroughFfmpeg
     gnugrep
+    hyprland
+    jq
     xdg-utils
   ];
 

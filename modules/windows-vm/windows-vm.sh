@@ -6,7 +6,6 @@ SHORTEST_REAL_SESSION_SECONDS=30
 SERVICE_STARTUP_GRACE_SECONDS=3
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/windows-vm"
 RDP_LOG_FILE="$STATE_DIR/xfreerdp.log"
-WINDOWS_DESKTOP_SCALE_PERCENT=150
 
 require_known_flag() {
   case "$1" in
@@ -107,13 +106,17 @@ rdp_arguments() {
     /p:"$(cat "$WINDOWS_VM_PASSWORD_FILE")" \
     /gfx:AVC444 \
     /dynamic-resolution \
-    /scale-desktop:"$WINDOWS_DESKTOP_SCALE_PERCENT" \
+    /scale-desktop:"$(focused_monitor_scale_percent)" \
     /scale-device:100 \
     /clipboard \
     /sound:sys:pulse \
     /microphone \
     -grab-keyboard \
     "/floatbar:sticky:off,default:visible,show:fullscreen"
+}
+
+focused_monitor_scale_percent() {
+  hyprctl monitors -j | jq -r '.[] | select(.focused) | .scale * 100 | round'
 }
 
 stop_vm_unless_declined() {
