@@ -13,7 +13,6 @@ let
     background
     foreground
     surface
-    surfaceLight
     separator
     ;
 
@@ -24,7 +23,7 @@ let
       (colors foreground background)
       (colors foreground surface)
     ];
-    row_highlight = colors foreground surfaceLight;
+    row_highlight = colors foreground separator;
     table_tags = [
       (colors background accent)
       (colors background separator)
