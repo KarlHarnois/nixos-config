@@ -23,7 +23,10 @@ in
     autoCmd = [
       {
         event = "FileType";
-        pattern = "clojure";
+        pattern = [
+          "clojure"
+          "knave"
+        ];
         callback.__raw = "function(ev) vim.b[ev.buf].snacks_indent = false end";
       }
     ];
