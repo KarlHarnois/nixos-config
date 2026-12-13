@@ -451,11 +451,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796301116,
-        "narHash": "sha256-s49fuGGAKP53qXtSsJj59hqDCREukJHysBdk5CRBwvk=",
+        "lastModified": 1797151149,
+        "narHash": "sha256-6fJmCgJPfFQ08+dPwh6u5b//gxUvFgvt8OvVytDcS5E=",
         "owner": "KarlHarnois",
         "repo": "rmap",
-        "rev": "19ed8604a334b862873e46d30cecd162e0a17872",
+        "rev": "f0bc88c6aca8edc8ddd18b3af1ada726ebebb6e6",
         "type": "github"
       },
       "original": {
