@@ -57,6 +57,7 @@ in
           "shift+insert=paste_from_clipboard"
           "control+insert=copy_to_clipboard"
           "ctrl+shift+space=write_screen_file:open"
+          "ctrl+enter=unbind"
         ];
       };
   };
