@@ -1,13 +1,23 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
-  fselMenu = pkgs.writeShellApplication {
-    name = "fsel-menu";
+  colors = import ../fzf-colors.nix {
+    inherit lib;
+    inherit (osConfig) theme;
+  };
 
-    runtimeInputs = [ pkgs.fsel ];
+  loginPicker = pkgs.writeShellApplication {
+    name = "login-picker";
+
+    runtimeInputs = [ pkgs.fzf ];
 
     text = ''
-      fsel --dmenu --only-match <"$1" >"$2"
+      fzf --color=${colors} --header=Logins --layout=reverse --cycle <"$1" >"$2"
     '';
   };
 
@@ -15,7 +25,7 @@ let
     name = "1password-fill";
 
     runtimeInputs = [
-      fselMenu
+      loginPicker
       pkgs.ghostty
       pkgs.jq
       pkgs.wl-clipboard

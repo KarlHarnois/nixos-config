@@ -3,21 +3,19 @@
 let
   inherit (osConfig) theme;
 
-  floatingPanelRule = {
-    name = "floating-panels";
-    match.class = "^(local\\.(bluetui|clipse|fsel|impala|wiremix)|1[pP]assword)$";
+  centeredFloatingRule = name: classPattern: size: {
+    inherit name size;
+    match.class = classPattern;
     float = true;
     center = true;
-    size = "800 600";
   };
 
-  powerMenuRule = {
-    name = "power-menu";
-    match.class = "^local\\.power-menu$";
-    float = true;
-    center = true;
-    size = "400 260";
-  };
+  floatingPanelRule =
+    centeredFloatingRule "floating-panels"
+      "^(local\\.(bluetui|clipse|impala|login-picker|wiremix)|1[pP]assword)$"
+      "800 600";
+
+  menuRule = name: centeredFloatingRule name "^local\\.${name}$";
 in
 {
   wayland.windowManager.hyprland.settings = {
@@ -36,7 +34,8 @@ in
 
     window_rule = [
       floatingPanelRule
-      powerMenuRule
+      (menuRule "power-menu" "400 260")
+      (menuRule "app-launcher" "400 460")
     ];
   };
 }

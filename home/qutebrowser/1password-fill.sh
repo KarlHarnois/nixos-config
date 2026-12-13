@@ -63,8 +63,8 @@ choose_from_menu() {
   local menu_dir
   menu_dir=$(mktemp -d)
   cat >"$menu_dir/choices"
-  ghostty --class=local.fsel --gtk-single-instance=false \
-    -e fsel-menu "$menu_dir/choices" "$menu_dir/choice" || true
+  ghostty --class=local.login-picker --gtk-single-instance=false \
+    -e login-picker "$menu_dir/choices" "$menu_dir/choice" || true
   cat "$menu_dir/choice" 2>/dev/null || true
   rm -rf "$menu_dir"
 }

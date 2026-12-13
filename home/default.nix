@@ -26,6 +26,7 @@
 
   imports = [
     ./artcraft-apps.nix
+    ./app-launcher
     ./bash.nix
     ./bat.nix
     ./btop.nix
@@ -38,7 +39,6 @@
     ./fastfetch.nix
     ./firefox.nix
     ./fonts.nix
-    ./fsel.nix
     ./git.nix
     ./gnome-keyring.nix
     ./hyprland

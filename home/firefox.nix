@@ -1,4 +1,9 @@
-{ osConfig, ... }:
+{
+  config,
+  lib,
+  osConfig,
+  ...
+}:
 
 let
   inherit (osConfig) theme;
@@ -82,6 +87,26 @@ let
     settings = emptyStartAndNewTabPage // darkThemeSettings // neverShowBookmarksBar;
     userChrome = themedChrome + firstTabInsetMatchingTopGap;
   };
+
+  profileLauncher = profile: {
+    name = "Firefox ${lib.toSentenceCase profile}";
+    icon = "firefox";
+    exec = "firefox -P ${profile} %U";
+    actions.private-window = {
+      name = "New Private Window";
+      exec = "firefox -P ${profile} --private-window %U";
+    };
+  };
+
+  profileLaunchers = lib.mapAttrs' (
+    profile: _: lib.nameValuePair "firefox-${profile}" (profileLauncher profile)
+  ) config.programs.firefox.profiles;
+
+  hiddenProfilelessLauncher.firefox = {
+    name = "Firefox";
+    exec = "firefox %U";
+    noDisplay = true;
+  };
 in
 {
   programs.firefox = {
@@ -107,4 +132,6 @@ in
       };
     };
   };
+
+  xdg.desktopEntries = hiddenProfilelessLauncher // profileLaunchers;
 }

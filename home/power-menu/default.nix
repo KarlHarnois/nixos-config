@@ -6,18 +6,10 @@
 }:
 
 let
-  inherit (osConfig) theme;
-
-  colors = lib.concatStringsSep "," [
-    "fg:${theme.palette.foreground.hex}"
-    "fg+:${theme.palette.foreground.hex}"
-    "bg+:${theme.palette.surfaceLight.hex}"
-    "hl:${theme.palette.accent.hex}"
-    "hl+:${theme.palette.accent.hex}"
-    "pointer:${theme.palette.accent.hex}"
-    "header:${theme.palette.accent.hex}"
-    "prompt:${theme.palette.separator.hex}"
-  ];
+  colors = import ../fzf-colors.nix {
+    inherit lib;
+    inherit (osConfig) theme;
+  };
 
   powerMenu = pkgs.writeShellApplication {
     name = "power-menu";
