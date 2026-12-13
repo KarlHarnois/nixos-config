@@ -13,7 +13,6 @@
     pkgs.brightnessctl
     pkgs.cargo
     pkgs.cliamp
-    pkgs.gimp
     pkgs.impala
     pkgs.jq
     knave
