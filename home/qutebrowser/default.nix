@@ -14,6 +14,7 @@ in
     ./open.nix
     ./popups.nix
     ./quickmarks.nix
+    ./script-injection.nix
     ./scrolling.nix
     ./statusbar.nix
     ./tabs.nix
