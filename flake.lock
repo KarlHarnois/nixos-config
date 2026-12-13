@@ -430,11 +430,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795842343,
-        "narHash": "sha256-SeE0r/7NXD8w67+WxTZ8Eu0euBPamncgaxBRyPCzyl8=",
+        "lastModified": 1797138171,
+        "narHash": "sha256-Me0xXnq+rzF7ZvWfE5ZGfYDQhwwwhlZ8jB79EQyG6xE=",
         "owner": "KarlHarnois",
         "repo": "ringleader",
-        "rev": "762a31da73ab200932ad10c18aec7c4c16dce5b7",
+        "rev": "82188ce1b555589a09b015f4022422a1066adab9",
         "type": "github"
       },
       "original": {
