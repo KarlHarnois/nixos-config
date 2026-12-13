@@ -56,6 +56,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rmap = {
+      url = "github:KarlHarnois/rmap";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     knave = {
       url = "github:knave-lang/knave/v0.22.1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -77,6 +82,7 @@
       design-system,
       knave-mail,
       kogworks,
+      rmap,
       knave,
       ...
     }:
@@ -106,6 +112,7 @@
             ringleader = ringleader.packages.${system}.default;
             knave-mail = knave-mail.packages.${system}.default;
             kogworks = kogworks.packages.${system}.default;
+            rmap = rmap.packages.${system}.default;
             knave = knave.packages.${system}.default;
           };
           sharedModules = [

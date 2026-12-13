@@ -2,6 +2,7 @@
   pkgs,
   knave,
   kogworks,
+  rmap,
   ...
 }:
 
@@ -18,6 +19,7 @@
     kogworks
     pkgs.playerctl
     pkgs.python3
+    rmap
     pkgs.unzip
   ];
 
