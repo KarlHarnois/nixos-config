@@ -11,6 +11,7 @@
     pkgs.awscli2
     pkgs.bluetui
     pkgs.brightnessctl
+    pkgs.cargo
     pkgs.cliamp
     pkgs.gimp
     pkgs.impala
@@ -20,6 +21,7 @@
     pkgs.playerctl
     pkgs.python3
     rmap
+    pkgs.rustc
     pkgs.unzip
   ];
 
