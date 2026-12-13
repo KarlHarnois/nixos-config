@@ -11,7 +11,10 @@ let
       "{name}"
     ];
     env = [ "ANTHROPIC_API_KEY" ];
-    set_env.CLAUDE_CODE_NATIVE_CURSOR = "1";
+    set_env = {
+      CLAUDE_CODE_NATIVE_CURSOR = "1";
+      KNAVE_BUILD_SLOTS = "4";
+    };
     prompt_args = [ "{prompt}" ];
     plan_args = [
       "--permission-mode"
