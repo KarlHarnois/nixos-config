@@ -122,4 +122,11 @@ in
       }
     ];
   };
+
+  xdg.desktopEntries.nvim = {
+    name = "Neovim";
+    exec = "nvim %F";
+    terminal = true;
+    noDisplay = true;
+  };
 }
