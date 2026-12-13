@@ -38,6 +38,7 @@
     ./epics
     ./fastfetch.nix
     ./firefox.nix
+    ./firefox-bookmark
     ./fonts.nix
     ./git.nix
     ./gnome-keyring.nix

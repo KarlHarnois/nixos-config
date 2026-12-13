@@ -163,6 +163,7 @@ in
       (bind "E" ''hl.dsp.exec_cmd("knave-mail")'')
       (bind "B" ''hl.dsp.exec_cmd("qutebrowser")'')
       (bind "SHIFT + B" ''hl.dsp.exec_cmd("firefox -P work")'')
+      (bind "S" ''hl.dsp.exec_cmd("firefox-bookmark work sk")'')
       (bind "ALT + comma" (launchOrFocusTui "notification-history"))
       (bind "comma" ''hl.dsp.exec_cmd("makoctl dismiss")'')
       (bind "SHIFT + comma" ''hl.dsp.exec_cmd("makoctl dismiss --all")'')
