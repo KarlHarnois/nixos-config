@@ -11,7 +11,10 @@
     builtins.elem (lib.getName pkg) [
       "1password"
       "1password-cli"
+      "chromium"
+      "chromium-unwrapped"
       "claude-code"
+      "widevine-cdm"
     ];
 
   networking.wireless.iwd = {
