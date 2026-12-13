@@ -35,6 +35,7 @@
     ./claude-code.nix
     ./clipboard.nix
     ./direnv.nix
+    ./epics
     ./fastfetch.nix
     ./firefox.nix
     ./fonts.nix
