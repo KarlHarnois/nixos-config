@@ -22,6 +22,7 @@
   ];
 
   imports = [
+    ./artcraft-apps.nix
     ./bash.nix
     ./bat.nix
     ./btop.nix
