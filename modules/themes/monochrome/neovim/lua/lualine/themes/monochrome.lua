@@ -11,23 +11,28 @@ local function brightened(hex)
 	return string.format("#%02x%02x%02x", lighter[1], lighter[2], lighter[3])
 end
 
-local background = brightened(ui.base00)
-local bar = brightened(ui.base02)
-local text = brightened(ui.base05)
+local background = "#000000"
+local highlight = ui.base07
 
 local function mode(accent)
 	return {
 		a = { bg = accent, fg = background, gui = "bold" },
 		b = { bg = background, fg = accent },
-		c = { bg = bar, fg = text },
+		c = { bg = background, fg = highlight },
 	}
 end
 
+local quiet = {
+	a = { bg = brightened(ui.base02), fg = brightened(ui.base08), gui = "bold" },
+	b = { bg = background, fg = brightened(ui.base03) },
+	c = { bg = background, fg = highlight },
+}
+
 local theme = {
-	normal = mode(brightened(ui.base05)),
-	insert = mode(brightened(ui.base0B)),
+	normal = quiet,
+	insert = mode(highlight),
 	replace = mode(brightened(ui.base09)),
-	visual = mode(brightened(ui.base0C)),
+	visual = mode(highlight),
 	command = mode(brightened(ui.base08)),
 }
 
