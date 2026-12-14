@@ -9,6 +9,7 @@
     ./ringleader.nix
     ./secrets.nix
     ./snowflake-cli.nix
+    ./tailscale.nix
     ./themes
     ./voxtype.nix
     ./windows-vm

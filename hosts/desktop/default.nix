@@ -1,6 +1,7 @@
 {
   imports = [
     ./disk.nix
+    ./tailscale-ssh.nix
   ];
 
   networking.hostName = "desktop";
