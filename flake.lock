@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797163751,
-        "narHash": "sha256-X/wqE5jInk0ld79E502kYRsjnnPE8t9IF5GE+JuzmUs=",
+        "lastModified": 1797204820,
+        "narHash": "sha256-U1kI5xYtCaBiAsel9LAx6hkH8cBMdnhkbhg+hlbv3vw=",
         "owner": "KarlHarnois",
         "repo": "kogworks",
-        "rev": "6ca14ff23cbd0a1b7187d870a3244eb16ed12eb2",
+        "rev": "c5c692cc48f4c67dc04692df9f0bc59919cefd59",
         "type": "github"
       },
       "original": {
@@ -451,11 +451,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797151149,
-        "narHash": "sha256-6fJmCgJPfFQ08+dPwh6u5b//gxUvFgvt8OvVytDcS5E=",
+        "lastModified": 1797206799,
+        "narHash": "sha256-nNWAkYXXHqWPl4F7zJY2CC8LSKvcatRpPZpDXfKK2C4=",
         "owner": "KarlHarnois",
         "repo": "rmap",
-        "rev": "f0bc88c6aca8edc8ddd18b3af1ada726ebebb6e6",
+        "rev": "98a433b1ec39a4fee1ea8c2d92d0e4a817c1dd56",
         "type": "github"
       },
       "original": {
