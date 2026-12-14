@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   qutebrowser = lib.getExe config.programs.qutebrowser.package;
@@ -13,7 +18,10 @@ in
     genericName = "Web Browser";
     icon = "qutebrowser";
     exec = "${qutebrowserDiscardingLogs} --untrusted-args %u";
-    categories = [ "Network" "WebBrowser" ];
+    categories = [
+      "Network"
+      "WebBrowser"
+    ];
     mimeType = [
       "text/html"
       "application/xhtml+xml"
