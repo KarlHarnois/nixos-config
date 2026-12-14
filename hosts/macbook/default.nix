@@ -1,25 +1,24 @@
-{ lib, username, ... }:
+{ username, ... }:
 
+let
+  onlySleepModeThatWakesTheJ604 = "s2idle";
+in
 {
   imports = [
     ../requires-swap.nix
     ./installed-layout.nix
+    ./iwd-instead-of-networkmanager.nix
     ./monitors.nix
   ];
 
-  networking = {
-    hostName = "macbook";
-    # The shared config manages Wi-Fi with standalone iwd, which would fight Aurora's NetworkManager for the radio.
-    networkmanager.enable = lib.mkForce false;
-  };
+  networking.hostName = "macbook";
 
   aurora = {
     desktop = "minimal";
     update.flake = "/home/${username}/Projects/Personal/nixos-config#macbook";
   };
 
-  # Deep sleep resets the J604, while s2idle works.
-  systemd.sleep.settings.Sleep.MemorySleepMode = "s2idle";
+  systemd.sleep.settings.Sleep.MemorySleepMode = onlySleepModeThatWakesTheJ604;
 
   swapDevices = [
     {
