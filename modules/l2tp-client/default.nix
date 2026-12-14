@@ -5,6 +5,10 @@ let
 
   commands = pkgs.callPackage ./commands.nix { };
 
+  strongswanWithIkev1 = pkgs.strongswan.overrideAttrs (previous: {
+    configureFlags = previous.configureFlags ++ [ "--enable-ikev1" ];
+  });
+
   daemonConf = pkgs.writeText "strongswan.conf" ''
     charon {
       plugins {
@@ -30,7 +34,7 @@ in
 
   environment = {
     systemPackages = [
-      pkgs.strongswan
+      strongswanWithIkev1
       commands
     ];
 
@@ -52,7 +56,7 @@ in
         pkgs.util-linux
       ];
       unitConfig.ConditionPathExists = "${stateDir}/ipsec.conf";
-      serviceConfig.ExecStart = "${pkgs.strongswan}/sbin/ipsec start --nofork";
+      serviceConfig.ExecStart = "${strongswanWithIkev1}/sbin/ipsec start --nofork";
     };
 
     xl2tpd = {
