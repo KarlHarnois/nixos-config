@@ -120,6 +120,17 @@ in
         action = "<C-w>l";
         options.desc = "Go to right window";
       }
+      {
+        mode = [
+          "n"
+          "i"
+          "v"
+          "c"
+        ];
+        key = "<F1>";
+        action = "<Nop>";
+        options.desc = "Leave F1 to Voxtype push-to-talk";
+      }
     ];
   };
 
