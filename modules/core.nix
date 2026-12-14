@@ -29,6 +29,11 @@
 
   hardware.bluetooth.enable = true;
 
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = false;
+  };
+
   zramSwap.enable = true;
 
   services.earlyoom = {

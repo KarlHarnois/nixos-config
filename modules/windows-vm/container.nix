@@ -14,13 +14,8 @@ let
 in
 
 {
-  virtualisation = {
-    docker = {
-      enable = true;
-      enableOnBoot = false;
-    };
-
-    oci-containers = {
+  config = lib.mkIf sizing.enable {
+    virtualisation.oci-containers = {
       backend = "docker";
 
       containers.windows-vm = {
@@ -62,28 +57,33 @@ in
         extraOptions = [ "--stop-timeout=120" ];
       };
     };
-  };
 
-  systemd = {
-    services.docker-windows-vm = {
-      after = [ "opnix-secrets.service" ];
-      wants = [ "opnix-secrets.service" ];
-
-      preStart = ''
-        umask 077
-        password=$(cat ${passwordFile})
-        printf 'PASSWORD=%s\n' "$password" > ${environmentFile}
-      '';
-
-      serviceConfig = {
-        RuntimeDirectory = "windows-vm";
-        TimeoutStopSec = lib.mkForce 150;
-      };
+    services.onepassword-secrets.secrets.windowsVmPassword = {
+      reference = "op://Workstation/Windows VM/password";
+      owner = username;
     };
 
-    tmpfiles.rules = [
-      "d ${storageDirectory} 0750 root users -"
-      "d ${shareDirectory} 0755 ${username} users -"
-    ];
+    systemd = {
+      services.docker-windows-vm = {
+        after = [ "opnix-secrets.service" ];
+        wants = [ "opnix-secrets.service" ];
+
+        preStart = ''
+          umask 077
+          password=$(cat ${passwordFile})
+          printf 'PASSWORD=%s\n' "$password" > ${environmentFile}
+        '';
+
+        serviceConfig = {
+          RuntimeDirectory = "windows-vm";
+          TimeoutStopSec = lib.mkForce 150;
+        };
+      };
+
+      tmpfiles.rules = [
+        "d ${storageDirectory} 0750 root users -"
+        "d ${shareDirectory} 0755 ${username} users -"
+      ];
+    };
   };
 }

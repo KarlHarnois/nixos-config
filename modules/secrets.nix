@@ -5,11 +5,6 @@
     enable = true;
 
     secrets = {
-      windowsVmPassword = {
-        reference = "op://Workstation/Windows VM/password";
-        owner = username;
-      };
-
       ollamaApiKey = {
         reference = "op://Workstation/Ollama/credential";
         owner = username;
