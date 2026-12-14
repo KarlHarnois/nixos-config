@@ -13,6 +13,7 @@ in
     ./insert-mode.nix
     ./open.nix
     ./popups.nix
+    ./quiet-launch.nix
     ./quickmarks.nix
     ./package.nix
     ./scrolling.nix
