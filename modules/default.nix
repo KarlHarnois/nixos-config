@@ -8,6 +8,7 @@
     ./opencode.nix
     ./ringleader.nix
     ./secrets.nix
+    ./snowflake-cli.nix
     ./themes
     ./voxtype.nix
     ./windows-vm
