@@ -16,7 +16,7 @@ in
 
         core = {
           editor = "nvim";
-          pager = "less -+X";
+          pager = "less -+F -+X";
         };
 
         alias = {
