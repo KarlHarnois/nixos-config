@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797204820,
-        "narHash": "sha256-U1kI5xYtCaBiAsel9LAx6hkH8cBMdnhkbhg+hlbv3vw=",
+        "lastModified": 1797214930,
+        "narHash": "sha256-Wigo6iEIP5Bu4vRRVVzfxLhAx4vh9AO/Htxzhi9/z5E=",
         "owner": "KarlHarnois",
         "repo": "kogworks",
-        "rev": "c5c692cc48f4c67dc04692df9f0bc59919cefd59",
+        "rev": "fa483dd6b2cc30a31886c81aeffe44656ae47846",
         "type": "github"
       },
       "original": {
