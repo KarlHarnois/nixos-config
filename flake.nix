@@ -65,6 +65,18 @@
       url = "github:knave-lang/knave/v0.23.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
+
+    home-manager-aurora = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "aurora/nixpkgs";
+    };
+
+    nixvim-aurora = {
+      url = "github:nix-community/nixvim/nixos-26.11";
+      inputs.nixpkgs.follows = "aurora/nixpkgs";
+    };
   };
 
   outputs =
@@ -84,23 +96,41 @@
       kogworks,
       rmap,
       knave,
+      aurora,
+      home-manager-aurora,
+      nixvim-aurora,
       ...
     }:
     let
-      system = "x86_64-linux";
+      inherit (pcPlatform) system;
       pkgs = nixpkgs.legacyPackages.${system};
 
       username = "karl";
 
-      unstablePackages = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "claude-code" ];
+      pcPlatform = {
+        system = "x86_64-linux";
+        inherit (nixpkgs.lib) nixosSystem;
+        inherit home-manager nixvim;
       };
 
-      shared = {
+      appleSiliconPlatform = {
+        system = "aarch64-linux";
+        inherit (aurora.inputs.nixpkgs.lib) nixosSystem;
+        home-manager = home-manager-aurora;
+        nixvim = nixvim-aurora;
+      };
+
+      unstablePackagesFor =
+        platform:
+        import nixpkgs-unstable {
+          inherit (platform) system;
+          config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "claude-code" ];
+        };
+
+      sharedFor = platform: {
         imports = [
           ./modules
-          home-manager.nixosModules.home-manager
+          platform.home-manager.nixosModules.home-manager
           opnix.nixosModules.default
         ];
 
@@ -108,15 +138,16 @@
           useGlobalPkgs = true;
           useUserPackages = true;
           extraSpecialArgs = {
-            inherit opencode-session-label unstablePackages;
-            ringleader = ringleader.packages.${system}.default;
-            knave-mail = knave-mail.packages.${system}.default;
-            kogworks = kogworks.packages.${system}.default;
-            rmap = rmap.packages.${system}.default;
-            knave = knave.packages.${system}.default;
+            inherit opencode-session-label;
+            unstablePackages = unstablePackagesFor platform;
+            ringleader = ringleader.packages.${platform.system}.default;
+            knave-mail = knave-mail.packages.${platform.system}.default;
+            kogworks = kogworks.packages.${platform.system}.default;
+            rmap = rmap.packages.${platform.system}.default;
+            knave = knave.packages.${platform.system}.default;
           };
           sharedModules = [
-            nixvim.homeModules.nixvim
+            platform.nixvim.homeModules.nixvim
             design-system.homeManagerModules.default
             ({ pkgs, ... }: { programs.nixvim.nixpkgs.pkgs = pkgs; })
           ];
@@ -124,16 +155,19 @@
         };
       };
 
-      mkSystem =
-        modules:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
+      mkSystemFor =
+        platform: modules:
+        platform.nixosSystem {
+          inherit (platform) system;
           specialArgs = {
-            inherit unstablePackages username;
-            designSystemPackage = design-system.packages.${system}.default;
+            inherit username;
+            unstablePackages = unstablePackagesFor platform;
+            designSystemPackage = design-system.packages.${platform.system}.default;
           };
-          modules = [ shared ] ++ modules;
+          modules = [ (sharedFor platform) ] ++ modules;
         };
+
+      mkSystem = mkSystemFor pcPlatform;
 
       mkBareMetal =
         modules:
@@ -141,6 +175,23 @@
           [
             ./hosts/bare-metal.nix
             disko.nixosModules.disko
+          ]
+          ++ modules
+        );
+
+      mkAppleSilicon =
+        modules:
+        mkSystemFor appleSiliconPlatform (
+          [
+            aurora.inputs.apple-silicon.nixosModules.default
+            aurora.nixosModules.default
+            aurora.nixosModules.installed
+            {
+              nixpkgs.overlays = [
+                aurora.inputs.apple-silicon.overlays.default
+                aurora.overlays.default
+              ];
+            }
           ]
           ++ modules
         );
@@ -165,12 +216,15 @@
         "${nixos-hardware}/common/gpu/amd"
         "${nixos-hardware}/common/pc/ssd"
       ];
+
+      macbookSystem = mkAppleSilicon [ ./hosts/macbook ];
     in
     {
       nixosConfigurations = {
         framework = frameworkSystem;
         m700 = m700System;
         desktop = desktopSystem;
+        macbook = macbookSystem;
       };
 
       packages.${system} = {
