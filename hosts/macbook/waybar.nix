@@ -28,6 +28,10 @@ in
         "group/status"
         "clock#time"
       ];
+      "group/status".modules = lib.mkForce [
+        "pulseaudio"
+        "battery"
+      ];
     };
 
     style = ''
