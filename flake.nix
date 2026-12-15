@@ -162,6 +162,7 @@
           specialArgs = {
             inherit username;
             unstablePackages = unstablePackagesFor platform;
+            stablePackages = nixpkgs.legacyPackages.${platform.system};
             designSystemGenerated = design-system.lib.generated;
           };
           modules = [ (sharedFor platform) ] ++ modules;
