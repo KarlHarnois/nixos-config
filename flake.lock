@@ -112,11 +112,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796683630,
-        "narHash": "sha256-FNVS52pCrUd6SHNG2moRgi2/e5lf8ETBepecpA3bgso=",
+        "lastModified": 1797303975,
+        "narHash": "sha256-wfuiewcBDirIknVZjn/bMe8/9yMUAvhtwj/JT0AAGqo=",
         "owner": "KarlHarnois",
         "repo": "design-system",
-        "rev": "c9955a367e75f78092850c73b595613831a73c11",
+        "rev": "0b230c76c0d1b329a335931fad50d1c1671d365f",
         "type": "github"
       },
       "original": {

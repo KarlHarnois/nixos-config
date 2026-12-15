@@ -162,7 +162,7 @@
           specialArgs = {
             inherit username;
             unstablePackages = unstablePackagesFor platform;
-            designSystemPackage = design-system.packages.${platform.system}.default;
+            designSystemGenerated = design-system.lib.generated;
           };
           modules = [ (sharedFor platform) ] ++ modules;
         };

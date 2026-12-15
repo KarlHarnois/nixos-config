@@ -1,14 +1,14 @@
 {
   lib,
   pkgs,
-  designSystemPackage,
+  designSystemGenerated,
   ...
 }:
 
 let
   tokenTheme = "dark";
 
-  glossary = builtins.fromJSON (builtins.readFile "${designSystemPackage}/glossary/glossary.json");
+  glossary = builtins.fromJSON (builtins.readFile "${designSystemGenerated}/glossary/glossary.json");
 
   colorEntries = builtins.filter (entry: entry.type == "color") glossary;
 
@@ -19,7 +19,7 @@ let
   );
 
   base16Lines = lib.splitString "\n" (
-    builtins.readFile "${designSystemPackage}/base16/${tokenTheme}.yaml"
+    builtins.readFile "${designSystemGenerated}/base16/${tokenTheme}.yaml"
   );
 
   base16Slot = line: builtins.match " *(base0[0-9A-F]): \"#([0-9a-f]{6})\"" line;
