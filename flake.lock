@@ -252,16 +252,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276182,
-        "narHash": "sha256-Yerh4U3gX//9EhOgUs42lD/M1fhibxTexYnPQhHFukE=",
+        "lastModified": 1797298109,
+        "narHash": "sha256-il/1d9STIre7Dng+dpP8FskVrgh3KkzPX/hjGVaquxQ=",
         "owner": "knave-lang",
         "repo": "knave",
-        "rev": "bf9fe2fba2933e23a02f47a0d5a64581613f6efb",
+        "rev": "d838b7aae1fc38ba5d4a45e2df92573700e3fdaf",
         "type": "github"
       },
       "original": {
         "owner": "knave-lang",
-        "ref": "v0.22.1",
+        "ref": "v0.23.0",
         "repo": "knave",
         "type": "github"
       }
