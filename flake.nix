@@ -62,7 +62,7 @@
     };
 
     knave = {
-      url = "github:knave-lang/knave/v0.23.0";
+      url = "github:knave-lang/knave/09023c9b76cb8f14583880de4b78da0bfbde3252";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
