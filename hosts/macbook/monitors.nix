@@ -1,4 +1,4 @@
-{ username, ... }:
+{ lib, username, ... }:
 
 let
   internalPanel = {
@@ -6,6 +6,8 @@ let
     height = 1964;
     refreshRate = 120;
   };
+
+  splitSideBySideOnlyWhenWiderThanTall = 1;
 in
 {
   home-manager.users.${username}.wayland.windowManager.hyprland.settings = {
@@ -26,5 +28,7 @@ in
         ];
       }
     ];
+
+    config.dwindle.split_width_multiplier = lib.mkForce splitSideBySideOnlyWhenWiderThanTall;
   };
 }
