@@ -1,4 +1,4 @@
-{ username, ... }:
+{ lib, username, ... }:
 
 let
   onlySleepModeThatWakesTheJ604 = "s2idle";
@@ -13,6 +13,8 @@ in
   ];
 
   networking.hostName = "macbook";
+
+  theme.wallpaper = lib.mkForce ../../modules/themes/wallpapers/matte-black-gradient.jpg;
 
   aurora = {
     desktop = "minimal";
