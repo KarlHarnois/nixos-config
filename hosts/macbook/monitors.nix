@@ -1,9 +1,9 @@
 { username, ... }:
 
 let
-  notchlessPanel = {
+  internalPanel = {
     width = 3024;
-    height = 1890;
+    height = 1964;
     refreshRate = 120;
   };
 in
@@ -12,7 +12,7 @@ in
     monitor = [
       {
         output = "eDP-1";
-        mode = with notchlessPanel; "${toString width}x${toString height}@${toString refreshRate}";
+        mode = with internalPanel; "${toString width}x${toString height}@${toString refreshRate}";
         position = "auto-right";
         scale = 2;
       }
