@@ -379,11 +379,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796683640,
-        "narHash": "sha256-M26QoXHB7BuW3Xr0LUBG4T+YgGMIVix4dnuJOJaSnzc=",
+        "lastModified": 1797297813,
+        "narHash": "sha256-eQfPJmnY2vtTTgFlvxHefRW6EX/1HnmINqdQVfVuk44=",
         "owner": "KarlHarnois",
         "repo": "knave-mail",
-        "rev": "55012b1dd486ef0ebbb3c51c75a3bef8e7e49676",
+        "rev": "9987448e37fad1009b3dd37dc445c225c38645ca",
         "type": "github"
       },
       "original": {
