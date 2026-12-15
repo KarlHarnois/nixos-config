@@ -9,6 +9,7 @@ in
     ./installed-layout.nix
     ./iwd-instead-of-networkmanager.nix
     ./monitors.nix
+    ./waybar.nix
   ];
 
   networking.hostName = "macbook";
