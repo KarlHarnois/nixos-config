@@ -21,6 +21,8 @@ let
   };
 
   s1MiniMappedModelMegabytes = 490;
+  s1MiniVulkanBufferMegabytes = s1MiniMappedModelMegabytes;
+  s1MiniModelMegabytes = s1MiniMappedModelMegabytes + s1MiniVulkanBufferMegabytes;
   cleanupServerWorkingMegabytes = 300;
 
   cleanupServer = lib.escapeShellArgs [
@@ -63,8 +65,8 @@ in
       Restart = "on-failure";
       RestartSec = 5;
 
-      MemoryHigh = "${toString (s1MiniMappedModelMegabytes + cleanupServerWorkingMegabytes)}M";
-      MemoryMax = "${toString (s1MiniMappedModelMegabytes + cleanupServerWorkingMegabytes * 2)}M";
+      MemoryHigh = "${toString (s1MiniModelMegabytes + cleanupServerWorkingMegabytes)}M";
+      MemoryMax = "${toString (s1MiniModelMegabytes + cleanupServerWorkingMegabytes * 2)}M";
     };
 
     Install.WantedBy = [ "graphical-session.target" ];
