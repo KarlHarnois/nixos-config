@@ -8,6 +8,13 @@
 let
   cleanupEndpoint = import ./cleanup-endpoint.nix;
 
+  unstableLlamaCppBuildsOnThisPlatform = pkgs.stdenv.hostPlatform.isx86_64;
+  llamaCppVulkan =
+    if unstableLlamaCppBuildsOnThisPlatform then
+      unstablePackages.llama-cpp-vulkan
+    else
+      pkgs.llama-cpp-vulkan;
+
   s1MiniModel = pkgs.fetchurl {
     url = "https://huggingface.co/superwhisper/s1-mini-GGUF/resolve/main/s1-mini-q4_k_m.gguf";
     hash = "sha256-O0Hr4lAsvQPoEdXRawIvWrVR7aWNYll9FS+JU1ADxjQ=";
@@ -17,7 +24,7 @@ let
   cleanupServerWorkingMegabytes = 300;
 
   cleanupServer = lib.escapeShellArgs [
-    "${unstablePackages.llama-cpp-vulkan}/bin/llama-server"
+    "${llamaCppVulkan}/bin/llama-server"
     "--model"
     s1MiniModel
     "--host"
