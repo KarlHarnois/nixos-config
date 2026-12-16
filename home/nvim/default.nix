@@ -24,7 +24,21 @@ let
     command = "if &buftype !=# 'nofile' | checktime | endif";
   };
 
-  colorschemePlugin = pkgs.vimUtils.buildVimPlugin {
+  searchCommandLines = "[/?]";
+
+  highlightMatchesWhileSearching = {
+    event = "CmdlineEnter";
+    pattern = searchCommandLines;
+    command = "set hlsearch";
+  };
+
+  clearMatchesAfterSearch = {
+    event = "CmdlineLeave";
+    pattern = searchCommandLines;
+    command = "set nohlsearch";
+  };
+
+  colorschemePlugin =pkgs.vimUtils.buildVimPlugin {
     name = "colorscheme";
     src = theme.apps.neovim.plugin;
   };
@@ -68,6 +82,7 @@ in
       fillchars.eob = " ";
       signcolumn = "yes";
       wrap = false;
+      hlsearch = false;
     };
 
     plugins.gitsigns.enable = true;
@@ -83,6 +98,8 @@ in
     autoCmd = [
       trimTrailingWhitespaceOnSave
       reloadFileChangedOutside
+      highlightMatchesWhileSearching
+      clearMatchesAfterSearch
     ];
 
     keymaps = [

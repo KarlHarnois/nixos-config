@@ -2,11 +2,12 @@
 
 let
   name = "parakeet-tdt-0.6b-v2";
+  revision = "1ca3c1ac938660f8f17f582207142896f8470ef6";
 
   modelFile =
     upstreamName: hash:
     fetchurl {
-      url = "https://huggingface.co/istupakov/${name}-onnx/resolve/main/${upstreamName}";
+      url = "https://huggingface.co/istupakov/${name}-onnx/resolve/${revision}/${upstreamName}";
       inherit hash;
     };
 in

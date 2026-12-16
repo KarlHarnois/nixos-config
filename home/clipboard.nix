@@ -1,4 +1,9 @@
-{ osConfig, pkgs, ... }:
+{
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
   inherit (osConfig) theme;
@@ -10,7 +15,8 @@ let
     separator
     ;
 
-  # Unreleased upstream fix: skip copies flagged x-kde-passwordManagerHint
+  sensitiveCopiesDroppedUpstream = lib.versionAtLeast pkgs.clipse.version "1.2.1";
+
   dropSensitiveCopies = old: {
     patches = (old.patches or [ ]) ++ [
       (pkgs.fetchpatch {
@@ -23,7 +29,11 @@ in
 {
   services.clipse = {
     enable = true;
-    package = pkgs.clipse.overrideAttrs dropSensitiveCopies;
+    package =
+      if sensitiveCopiesDroppedUpstream then
+        pkgs.clipse
+      else
+        pkgs.clipse.overrideAttrs dropSensitiveCopies;
 
     imageDisplay.type = "kitty";
 

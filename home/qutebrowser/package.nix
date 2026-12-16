@@ -1,7 +1,8 @@
 { pkgs, ... }:
 
 let
-  qutebrowserWithDrm = pkgs.qutebrowser.override { enableWideVine = true; };
+  widevineSupported = pkgs.stdenv.hostPlatform.isx86_64;
+  qutebrowserWithDrm = pkgs.qutebrowser.override { enableWideVine = widevineSupported; };
 in
 {
   programs.qutebrowser.package = qutebrowserWithDrm.overrideAttrs (old: {

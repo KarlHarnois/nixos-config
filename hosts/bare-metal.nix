@@ -1,6 +1,6 @@
-{ config, ... }:
-
 {
+  imports = [ ./requires-swap.nix ];
+
   hardware.enableRedistributableFirmware = true;
 
   boot = {
@@ -12,11 +12,4 @@
       efi.canTouchEfiVariables = true;
     };
   };
-
-  assertions = [
-    {
-      assertion = config.swapDevices != [ ];
-      message = "bare-metal hosts must set `swapDevices`: zram has no overflow of its own";
-    }
-  ];
 }

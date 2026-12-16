@@ -14,4 +14,6 @@ let
 in
 {
   home.packages = [ claudeWithPerDirectoryAccount ];
+
+  programs.bash.shellAliases.cw = "CLAUDE_CONFIG_DIR=${workConfigDir} claude";
 }

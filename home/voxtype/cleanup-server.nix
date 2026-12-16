@@ -8,16 +8,25 @@
 let
   cleanupEndpoint = import ./cleanup-endpoint.nix;
 
+  unstableLlamaCppBuildsOnThisPlatform = pkgs.stdenv.hostPlatform.isx86_64;
+  llamaCppVulkan =
+    if unstableLlamaCppBuildsOnThisPlatform then
+      unstablePackages.llama-cpp-vulkan
+    else
+      pkgs.llama-cpp-vulkan;
+
   s1MiniModel = pkgs.fetchurl {
-    url = "https://huggingface.co/superwhisper/s1-mini-GGUF/resolve/main/s1-mini-q4_k_m.gguf";
+    url = "https://huggingface.co/superwhisper/s1-mini-GGUF/resolve/34add00a48a2e5d24e5a4ee5405a99620a3a240c/s1-mini-q4_k_m.gguf";
     hash = "sha256-O0Hr4lAsvQPoEdXRawIvWrVR7aWNYll9FS+JU1ADxjQ=";
   };
 
   s1MiniMappedModelMegabytes = 490;
+  s1MiniVulkanBufferMegabytes = s1MiniMappedModelMegabytes;
+  s1MiniModelMegabytes = s1MiniMappedModelMegabytes + s1MiniVulkanBufferMegabytes;
   cleanupServerWorkingMegabytes = 300;
 
   cleanupServer = lib.escapeShellArgs [
-    "${unstablePackages.llama-cpp-vulkan}/bin/llama-server"
+    "${llamaCppVulkan}/bin/llama-server"
     "--model"
     s1MiniModel
     "--host"
@@ -56,8 +65,8 @@ in
       Restart = "on-failure";
       RestartSec = 5;
 
-      MemoryHigh = "${toString (s1MiniMappedModelMegabytes + cleanupServerWorkingMegabytes)}M";
-      MemoryMax = "${toString (s1MiniMappedModelMegabytes + cleanupServerWorkingMegabytes * 2)}M";
+      MemoryHigh = "${toString (s1MiniModelMegabytes + cleanupServerWorkingMegabytes)}M";
+      MemoryMax = "${toString (s1MiniModelMegabytes + cleanupServerWorkingMegabytes * 2)}M";
     };
 
     Install.WantedBy = [ "graphical-session.target" ];

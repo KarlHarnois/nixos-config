@@ -21,6 +21,8 @@ in
         long_message_to_split = true;
       };
 
+      messages.view_search.__raw = "false";
+
       cmdline.format = lib.genAttrs formatsHighlightedAsCode (_: {
         lang = false;
       });

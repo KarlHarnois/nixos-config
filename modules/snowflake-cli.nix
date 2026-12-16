@@ -1,6 +1,6 @@
 {
   config,
-  pkgs,
+  stablePackages,
   username,
   ...
 }:
@@ -16,7 +16,7 @@ let
   };
 in
 {
-  environment.systemPackages = [ pkgs.snowflake-cli ];
+  environment.systemPackages = [ stablePackages.snowflake-cli ];
 
   systemd.tmpfiles.rules = [ "d ${configDir} 0700 ${username} users -" ];
 
